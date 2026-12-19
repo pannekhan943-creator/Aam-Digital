@@ -15,34 +15,52 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Noto+Sans+Devanagari:wght@400;600;800&family=Noto+Sans+Gujarati:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#0f172a;--blue:#2563eb;--purple:#9333ea;--mute:#475569;--line:#e2e8f0;--f:'Figtree','Noto Sans Devanagari','Noto Sans Gujarati','Segoe UI',Arial,sans-serif}
+:root{--ink:#0f172a;--navy:#0a1a3a;--navy2:#0f2a5e;--blue:#2563eb;--blue2:#1d4ed8;--gold:#f5b301;--purple:#9333ea;--mute:#475569;--line:#e5eaf3;--soft:#f5f7fb;--f:'Figtree','Noto Sans Devanagari','Noto Sans Gujarati','Segoe UI',Arial,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:var(--f);color:var(--ink);line-height:1.7;font-size:17px;overflow-x:clip;background:linear-gradient(180deg,#f8fbff,#f1efff);min-height:100vh}
+body{font-family:var(--f);color:var(--ink);line-height:1.7;font-size:17px;overflow-x:clip;background:linear-gradient(180deg,#f8fbff,#f1efff);min-height:100vh;display:flex;flex-direction:column}
 .w{width:min(820px,92%);margin:0 auto}
-header{position:sticky;top:0;z-index:15;background:#fff;box-shadow:0 2px 14px rgba(37,99,235,.14)}
+
+/* header (मुख्य वेबसाइट जैसा) */
+header{position:sticky;top:0;z-index:15;background:rgba(255,255,255,.96);-webkit-backdrop-filter:saturate(1.4) blur(10px);backdrop-filter:saturate(1.4) blur(10px);box-shadow:0 1px 0 var(--line),0 10px 28px rgba(10,26,58,.05)}
 .nav{display:flex;align-items:center;gap:.8rem;height:68px}
-.brand{display:flex;align-items:center;gap:.6rem;text-decoration:none;font-weight:800;font-size:1.1rem;color:var(--ink);white-space:nowrap}
-.brand img{width:40px;height:42px;object-fit:contain}
-@media(max-width:520px){.brand span{display:none}.nav{gap:.5rem}.lang button{padding:.38rem .6rem}}
-.back{font-weight:600;font-size:.9rem;color:var(--blue);text-decoration:none;white-space:nowrap}
-.lang{display:flex;gap:2px;margin-left:auto;padding:3px;background:#F4F7FD;border:1px solid #DCE4F3;border-radius:99px}
-.lang button{border:0;background:transparent;font:600 .84rem var(--f);color:var(--mute);padding:.38rem .8rem;border-radius:99px;cursor:pointer}
-.lang button[aria-pressed=true]{background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff}
-main{padding:clamp(2rem,6vw,3.5rem) 0}
-h1{font-size:clamp(1.7rem,4.5vw,2.4rem);font-weight:800;line-height:1.35;text-align:center;background:linear-gradient(90deg,#2563eb,#9333ea);-webkit-background-clip:text;background-clip:text;color:transparent;width:fit-content;margin:0 auto;padding-bottom:.7rem;position:relative}
-h1::after{content:"";position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:150px;height:3px;border-radius:3px;background:#ef4444}
-.upd{text-align:center;color:var(--mute);font-size:.9rem;margin-top:.8rem}
+.brand{display:flex;align-items:center;gap:.6rem;text-decoration:none;font-weight:800;font-size:1.15rem;color:var(--navy);letter-spacing:-.01em;white-space:nowrap}
+.brand img{width:40px;height:42px;object-fit:contain;border-radius:10px}
+.back{display:inline-flex;align-items:center;gap:.35rem;font-weight:600;font-size:.88rem;color:var(--navy);text-decoration:none;white-space:nowrap;padding:.38rem .85rem;border:1px solid var(--line);border-radius:99px;background:#fff;transition:background .2s,border-color .2s,color .2s}
+.back:hover{background:var(--soft);border-color:#c7d2e6;color:var(--blue)}
+.lang{display:flex;gap:2px;margin-left:auto;padding:3px;background:#f1f5fb;border:1px solid var(--line);border-radius:99px}
+.lang button{border:0;background:transparent;font:600 .84rem var(--f);color:var(--mute);padding:.38rem .8rem;border-radius:99px;cursor:pointer;transition:background .25s,color .25s}
+.lang button[aria-pressed=true]{background:var(--navy);color:#fff;box-shadow:0 2px 8px rgba(10,26,58,.28)}
+@media(max-width:520px){.brand span{display:none}.nav{gap:.5rem}.lang button{padding:.34rem .6rem;font-size:.8rem}.back{padding:.34rem .7rem;font-size:.82rem}}
+
+/* hero (गहरा नेवी बैंड, मुख्य वेबसाइट जैसा) */
+.phero{position:relative;overflow:hidden;color:#fff;text-align:center;padding:clamp(2.6rem,6vw,4.2rem) 0 clamp(5.4rem,9vw,7rem);background:radial-gradient(60% 80% at 88% 18%,rgba(59,130,246,.40),transparent 62%),radial-gradient(45% 60% at 4% 92%,rgba(245,179,1,.15),transparent 60%),linear-gradient(135deg,#061029 0%,#0a1f4d 55%,#0d2b6b 100%)}
+.phero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:linear-gradient(180deg,#000,transparent 88%);mask-image:linear-gradient(180deg,#000,transparent 88%);pointer-events:none}
+.phero .w{position:relative}
+.phero h1{font-size:clamp(1.8rem,4.8vw,2.7rem);font-weight:800;line-height:1.3;color:#fff;text-wrap:balance;padding-bottom:1rem;position:relative}
+.phero h1::after{content:"";position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:72px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--blue),var(--gold))}
+.phero .upd{display:table;margin:1.1rem auto 0;padding:.3rem 1rem;border-radius:99px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:#e2e8f0;font-size:.86rem;font-weight:600}
+.phero .intro{color:#cbd5e1;margin:1.2rem auto 0;max-width:60ch;font-size:1rem;text-align:center}
+
+/* कंटेंट कार्ड */
+main{flex:1;padding:0 0 clamp(2rem,5vw,3.2rem)}
+#secs{position:relative;z-index:2;margin-top:calc(-1 * clamp(2.6rem,6vw,3.8rem));counter-reset:sec}
 .intro{text-align:center;color:#334155;margin:1.4rem auto 2rem;max-width:60ch}
-.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:1.2rem 1.4rem;margin-bottom:1rem;box-shadow:0 4px 16px rgba(37,99,235,.06)}
-.card h2{font-size:1.1rem;font-weight:800;margin-bottom:.5rem;color:var(--blue)}
+.card{counter-increment:sec;background:#fff;border:1px solid var(--line);border-radius:18px;padding:1.35rem 1.5rem 1.4rem;margin-bottom:1.1rem;box-shadow:0 1px 2px rgba(10,26,58,.04),0 14px 34px rgba(10,26,58,.07)}
+.card h2{display:flex;align-items:center;gap:.75rem;font-size:1.12rem;font-weight:800;margin-bottom:.7rem;color:var(--navy);line-height:1.4}
+.card h2::before{content:counter(sec,decimal-leading-zero);flex:none;min-width:2.15rem;height:2.15rem;display:grid;place-items:center;border-radius:10px;background:linear-gradient(135deg,var(--navy2),var(--blue));color:#fff;font-size:.8rem;font-weight:800;letter-spacing:.02em;box-shadow:0 4px 10px rgba(37,99,235,.25)}
 .card p{color:#334155;margin-top:.5rem}
 .card p:first-of-type{margin-top:0}
-.card ul{margin:.5rem 0 0 1.3rem;color:#334155}
-.card li{margin-top:.25rem}
-.card a{color:var(--blue);font-weight:600;word-break:break-word}
-footer{text-align:center;color:#64748b;padding:1.2rem 0 calc(1.5rem + env(safe-area-inset-bottom,0px));font-size:.92rem}
-footer a{color:var(--blue);font-weight:600;text-decoration:none}
+.card ul{margin:.6rem 0 0 1.3rem;color:#334155}
+.card li{margin-top:.3rem}
+.card li::marker{color:var(--blue)}
+.card a{color:var(--blue);font-weight:600;word-break:break-word;text-decoration-color:rgba(37,99,235,.35);text-underline-offset:3px}
+.card a:hover{color:var(--blue2)}
+
+/* footer (मुख्य वेबसाइट जैसा गहरा) */
+footer{background:#050d22;color:#94a3b8;text-align:center;padding:1.5rem 1rem calc(1.5rem + env(safe-area-inset-bottom,0px));font-size:.9rem;text-wrap:balance}
+footer a{color:#cbd5e1;font-weight:600;text-decoration:none}
+footer a:hover{color:#fff}
 </style>
 </head>
 <body>
@@ -57,11 +75,15 @@ footer a{color:var(--blue);font-weight:600;text-decoration:none}
 </div>
 </div>
 </header>
-<main>
+<section class="phero">
 <div class="w">
 <h1 id="h1"></h1>
 <p class="upd" id="upd"></p>
 <p class="intro" id="intro"></p>
+</div>
+</section>
+<main>
+<div class="w">
 <div id="secs"></div>
 <noscript><p class="intro">Please enable JavaScript to read this page. | कृपया यह पेज पढ़ने के लिए JavaScript चालू करें।</p></noscript>
 </div>
@@ -71,55 +93,55 @@ footer a{color:var(--blue);font-weight:600;text-decoration:none}
 var NUM="919509607895",PH="+91 95096 07895",EM=atob("YWFtd2Vib2ZmaWNpYWxAZ21haWwuY29t");
 var D={
 hi:{
-title:"प्राइवेसी पॉलिसी",back:"← मुख्य पेज",upd:"आख़िरी बार बदला: 11 दिसंबर 2026",
-intro:"नमस्ते! आपकी जानकारी आपकी अमानत है, और हम उसका पूरा ख़्याल रखते हैं। यहाँ आसान शब्दों में बताया है कि हम आपसे क्या जानकारी लेते हैं, उसका क्या करते हैं, और आपके हाथ में क्या है।",
+title:"प्राइवेसी पॉलिसी",back:"← मुख्य पेज",upd:"अंतिम अपडेट: 19 दिसंबर 2026",
+intro:"नमस्ते! आपकी जानकारी हमारे पास पूरी तरह सुरक्षित और गोपनीय रहती है। इस पेज पर हमने सरल शब्दों में बताया है कि हम आपसे कौन-सी जानकारी लेते हैं, उसका उपयोग कैसे करते हैं, और आपके अधिकार क्या हैं।",
 ft:"© 2026 Aam Web · केसूरी, राजस्थान",
 s:[
-{h:"हम कौन हैं",p:["हम Aam Web हैं, केसूरी, राजस्थान (पिन 343027) से वेबसाइट और PWA ऐप बनाने वाली एजेंसी। हमारी वेबसाइट है aamweb.in।"]},
-{h:"हम आपसे क्या पूछते हैं",p:["जब आप हमसे बात करते हैं या “मेरी वेबसाइट बनाएं” फ़ॉर्म भरते हैं, तब हम बस इतना जानना चाहते हैं:"],ul:["आपका नाम और फ़ोन नंबर","आपको कैसी वेबसाइट चाहिए: नाम, फ़ीचर, डोमेन, रंग, या कोई पसंदीदा वेबसाइट और सोशल मीडिया के लिंक","आपका बजट, कब तक चाहिए, और कोई ख़ास ज़रूरत","आपका लोगो या फ़ोटो, अगर आप भेजना चाहें"],p2:["ये सब आप खुद बताते हैं। हम आपके फ़ोन या ब्राउज़र से चुपचाप कुछ नहीं लेते।"]},
-{h:"आपकी जानकारी हम तक कैसे आती है",p:["फ़ॉर्म भरते ही आपके फ़ोन में WhatsApp खुल जाता है, और आपकी जानकारी का संदेश पहले से लिखा मिलता है। भेजना है या नहीं, यह आप तय करते हैं। हमारी वेबसाइट आपकी जानकारी अपने किसी सर्वर या डेटाबेस में सेव नहीं करती।"]},
-{h:"हम इसका क्या करते हैं",ul:["आपसे बात करने और आपके सवालों के जवाब देने के लिए","आपको कीमत और समय बताने के लिए","आपकी वेबसाइट या ऐप बनाने और बाद में मदद करने के लिए"],p2:["बस इतना ही। हम आपकी जानकारी किसी को बेचते नहीं हैं, और विज्ञापन में भी इस्तेमाल नहीं करते।"]},
-{h:"कुकीज़ और ट्रैकिंग",p:["हमारी वेबसाइट आपका पीछा नहीं करती। इसमें कोई कुकी, एनालिटिक्स या विज्ञापन ट्रैकर नहीं है। बस आपकी चुनी हुई भाषा आपके ब्राउज़र में याद रहती है, ताकि अगली बार वही भाषा खुले। वह सिर्फ़ आपके फ़ोन में रहती है।"]},
-{h:"बाहरी सेवाएँ",p:["हमारी साइट कुछ बाहरी सेवाओं की मदद लेती है:"],ul:["WhatsApp: संदेश भेजने के लिए। इसके अपने नियम WhatsApp की प्राइवेसी पॉलिसी में हैं।","Google Fonts: वेबसाइट के सुंदर अक्षर दिखाने के लिए।","वेबसाइट होस्टिंग: तकनीकी कारणों से सामान्य रिकॉर्ड, जैसे IP पता, रख सकती है।"]},
-{h:"हमारे बनाए प्लेटफ़ॉर्म पर यूज़र का डेटा",p:["जब हम किसी ग्राहक के लिए वेबसाइट या ऐप बनाते हैं, तो उसके यूज़र का डेटा उस ग्राहक के प्लेटफ़ॉर्म का होता है। उसकी प्राइवेसी पॉलिसी रखना और यूज़र के डेटा का ध्यान रखना ग्राहक की ज़िम्मेदारी है।","मेंटेनेंस के दौरान अगर हमें ऐसा डेटा दिख भी जाए, तो हम उसे सिर्फ़ ज़रूरी तकनीकी काम के लिए देखेंगे और किसी को नहीं देंगे।"]},
-{h:"आपके हाथ में क्या है",p:["जब तक आपका काम या सपोर्ट चल रहा है, हम आपकी जानकारी रखते हैं। आप जब चाहें हमसे कह सकते हैं कि आपकी जानकारी दिखाइए, सुधारिए या हटाइए। हम जल्द से जल्द कर देंगे, और अपने फ़ोन की WhatsApp चैट से भी हटा देंगे।"]},
-{h:"बच्चे",p:["हमारी सर्विस 18 साल से छोटे बच्चों के लिए नहीं है, और हम जान-बूझकर उनसे कोई जानकारी नहीं लेते।"]},
-{h:"अगर यह पेज बदले",p:["ज़रूरत पड़ने पर हम इसे बदल सकते हैं। बदलाव होने पर ऊपर की तारीख़ भी बदल जाएगी।"]},
-{h:"हमसे बात कीजिए",p:["प्राइवेसी के बारे में कुछ भी पूछना हो, बेझिझक हमसे संपर्क कीजिए।"],contact:1}
+{h:"हम कौन हैं",p:["हम Aam Web हैं, एक वेबसाइट और PWA ऐप निर्माण एजेंसी, जो केसूरी, राजस्थान (पिन 343027) में स्थित है। हमारी वेबसाइट aamweb.in है।"]},
+{h:"हम आपसे कौन-सी जानकारी लेते हैं",p:["जब आप हमसे संपर्क करते हैं या “मेरी वेबसाइट बनाएं” फ़ॉर्म भरते हैं, तब हम केवल यह जानकारी माँगते हैं:"],ul:["आपका नाम और फ़ोन नंबर","आपकी वेबसाइट की ज़रूरतें, जैसे नाम, फ़ीचर, डोमेन, रंग, या कोई पसंदीदा वेबसाइट और सोशल मीडिया लिंक","आपका बजट, समय-सीमा और कोई विशेष आवश्यकता","आपका लोगो या फ़ोटो, अगर आप भेजना चाहें"],p2:["यह सारी जानकारी आप स्वयं देते हैं। हम आपके फ़ोन या ब्राउज़र से चुपचाप कोई जानकारी नहीं लेते।"]},
+{h:"आपकी जानकारी हम तक कैसे पहुँचती है",p:["फ़ॉर्म भरते ही आपके फ़ोन में WhatsApp खुल जाता है, जिसमें आपकी जानकारी का संदेश पहले से लिखा होता है। उसे भेजना है या नहीं, यह निर्णय पूरी तरह आपका होता है। हमारी वेबसाइट आपकी जानकारी को अपने किसी सर्वर या डेटाबेस में सेव नहीं करती।"]},
+{h:"हम आपकी जानकारी का उपयोग कैसे करते हैं",ul:["आपसे संपर्क करने और आपके प्रश्नों का उत्तर देने के लिए","आपको मूल्य और समय-सीमा बताने के लिए","आपकी वेबसाइट या ऐप बनाने और उसके बाद सहायता देने के लिए"],p2:["हम आपकी जानकारी किसी को बेचते नहीं हैं और न ही विज्ञापन के लिए उसका उपयोग करते हैं। इसका उपयोग केवल ऊपर बताए गए कार्यों के लिए ही किया जाता है।"]},
+{h:"कुकीज़ और ट्रैकिंग",p:["हमारी वेबसाइट आपकी गतिविधि को ट्रैक नहीं करती। इसमें कोई कुकी, एनालिटिक्स या विज्ञापन ट्रैकर नहीं है। केवल आपकी चुनी हुई भाषा आपके ब्राउज़र में सेव रहती है, ताकि अगली बार वही भाषा खुले। यह जानकारी केवल आपके फ़ोन में रहती है।"]},
+{h:"बाहरी सेवाएँ",p:["हमारी वेबसाइट कुछ बाहरी सेवाओं का उपयोग करती है:"],ul:["WhatsApp: संदेश भेजने के लिए। इसके अपने नियम WhatsApp की प्राइवेसी पॉलिसी में दिए गए हैं।","Google Fonts: वेबसाइट पर सुंदर अक्षर दिखाने के लिए।","वेबसाइट होस्टिंग: तकनीकी कारणों से सामान्य रिकॉर्ड, जैसे IP पता, सेव कर सकती है।"]},
+{h:"हमारे बनाए प्लेटफ़ॉर्म पर उपयोगकर्ताओं का डेटा",p:["जब हम किसी ग्राहक के लिए वेबसाइट या ऐप बनाते हैं, तो उसके उपयोगकर्ताओं का डेटा उस ग्राहक के प्लेटफ़ॉर्म का होता है। अपनी प्राइवेसी पॉलिसी रखना और उपयोगकर्ताओं के डेटा की सुरक्षा करना ग्राहक की ज़िम्मेदारी है।","मेंटेनेंस के दौरान यदि हमें ऐसा डेटा दिखाई दे, तो हम उसका उपयोग केवल आवश्यक तकनीकी कार्य के लिए करते हैं और किसी के साथ शेयर नहीं करते।"]},
+{h:"आपके अधिकार",p:["जब तक आपका प्रोजेक्ट या सपोर्ट चल रहा है, हम आपकी जानकारी अपने पास रखते हैं। आप किसी भी समय हमसे अपनी जानकारी देखने, सुधारने या हटाने का अनुरोध कर सकते हैं। हम इसे जल्द से जल्द पूरा करते हैं और अपने फ़ोन की WhatsApp चैट से भी वह जानकारी हटा देते हैं।"]},
+{h:"बच्चों की गोपनीयता",p:["हमारी सेवाएँ 18 वर्ष से कम आयु के बच्चों के लिए नहीं हैं।"]},
+{h:"प्राइवेसी पॉलिसी में बदलाव",p:["हम समय-समय पर प्राइवेसी पॉलिसी पेज को अपडेट कर सकते हैं।"]},
+{h:"हमसे संपर्क करें",p:["प्राइवेसी से जुड़े किसी भी प्रश्न के लिए आप हमसे बेझिझक संपर्क कर सकते हैं।"],contact:1}
 ]},
 gu:{
-title:"પ્રાઇવસી પૉલિસી",back:"← મુખ્ય પેજ",upd:"છેલ્લે ફેરફાર કર્યો: 11 ડિસેમ્બર 2026",
-intro:"નમસ્તે! તમારી માહિતી તમારી અમાનત છે, અને અમે તેનું પૂરું ધ્યાન રાખીએ છીએ. અહીં સરળ શબ્દોમાં જણાવ્યું છે કે અમે તમારી પાસેથી કઈ માહિતી લઈએ છીએ, તેનું શું કરીએ છીએ અને તમારા હાથમાં શું છે.",
+title:"પ્રાઇવસી પૉલિસી",back:"← મુખ્ય પેજ",upd:"અંતિમ અપડેટ: 19 ડિસેમ્બર 2026",
+intro:"નમસ્તે! તમારી માહિતી અમારી પાસે સંપૂર્ણપણે સુરક્ષિત અને ગોપનીય રહે છે. આ પેજ પર અમે સરળ શબ્દોમાં જણાવ્યું છે કે અમે તમારી પાસેથી કઈ માહિતી લઈએ છીએ, તેનો ઉપયોગ કેવી રીતે કરીએ છીએ અને તમારા અધિકારો શું છે.",
 ft:"© 2026 Aam Web · કેસૂરી, રાજસ્થાન",
 s:[
-{h:"અમે કોણ છીએ",p:["અમે Aam Web છીએ, કેસૂરી, રાજસ્થાન (પિન 343027) થી વેબસાઇટ અને PWA ઍપ બનાવતી એજન્સી. અમારી વેબસાઇટ છે aamweb.in."]},
-{h:"અમે તમને શું પૂછીએ છીએ",p:["જ્યારે તમે અમારી સાથે વાત કરો કે “મારી વેબસાઇટ બનાવો” ફૉર્મ ભરો, ત્યારે અમે બસ આટલું જાણવા માગીએ છીએ:"],ul:["તમારું નામ અને ફોન નંબર","તમને કેવી વેબસાઇટ જોઈએ છે: નામ, ફીચર્સ, ડોમેન, રંગ, અથવા કોઈ પસંદની વેબસાઇટ અને સોશિયલ મીડિયાની લિંક","તમારું બજેટ, ક્યાં સુધીમાં જોઈએ છે, અને કોઈ ખાસ જરૂરિયાત","તમારો લોગો કે ફોટો, જો તમે મોકલવા માગો તો"],p2:["આ બધું તમે જાતે જણાવો છો. અમે તમારા ફોન કે બ્રાઉઝરમાંથી ચૂપચાપ કંઈ લેતા નથી."]},
-{h:"તમારી માહિતી અમારા સુધી કેવી રીતે આવે છે",p:["ફૉર્મ ભરતાં જ તમારા ફોનમાં WhatsApp ખુલે છે, અને તમારી માહિતીનો સંદેશ પહેલેથી લખેલો મળે છે. મોકલવો કે નહીં, એ તમે નક્કી કરો છો. અમારી વેબસાઇટ તમારી માહિતી પોતાના કોઈ સર્વર કે ડેટાબેઝમાં સાચવતી નથી."]},
-{h:"અમે તેનું શું કરીએ છીએ",ul:["તમારી સાથે વાત કરવા અને તમારા સવાલોના જવાબ આપવા માટે","તમને કિંમત અને સમય જણાવવા માટે","તમારી વેબસાઇટ કે ઍપ બનાવવા અને પછી મદદ કરવા માટે"],p2:["બસ આટલું જ. અમે તમારી માહિતી કોઈને વેચતા નથી, અને જાહેરાતમાં પણ વાપરતા નથી."]},
-{h:"કુકીઝ અને ટ્રેકિંગ",p:["અમારી વેબસાઇટ તમારો પીછો કરતી નથી. તેમાં કોઈ કુકી, ઍનાલિટિક્સ કે જાહેરાત ટ્રેકર નથી. બસ તમે પસંદ કરેલી ભાષા તમારા બ્રાઉઝરમાં યાદ રહે છે, જેથી આવતી વખતે એ જ ભાષા ખુલે. તે ફક્ત તમારા ફોનમાં રહે છે."]},
-{h:"બહારની સેવાઓ",p:["અમારી સાઇટ કેટલીક બહારની સેવાઓની મદદ લે છે:"],ul:["WhatsApp: સંદેશ મોકલવા માટે. તેના પોતાના નિયમો WhatsApp ની પ્રાઇવસી પૉલિસીમાં છે.","Google Fonts: વેબસાઇટના સુંદર અક્ષરો બતાવવા માટે.","વેબસાઇટ હોસ્ટિંગ: તકનીકી કારણોસર સામાન્ય રેકોર્ડ, જેમ કે IP ઍડ્રેસ, રાખી શકે છે."]},
-{h:"અમે બનાવેલા પ્લેટફૉર્મ પર યુઝરનો ડેટા",p:["જ્યારે અમે કોઈ ગ્રાહક માટે વેબસાઇટ કે ઍપ બનાવીએ છીએ, ત્યારે તેના યુઝરનો ડેટા એ ગ્રાહકના પ્લેટફૉર્મનો હોય છે. તેની પ્રાઇવસી પૉલિસી રાખવી અને યુઝરના ડેટાનું ધ્યાન રાખવું એ ગ્રાહકની જવાબદારી છે.","મેન્ટેનન્સ દરમિયાન જો અમને આવો ડેટા દેખાઈ જાય, તો અમે તેને ફક્ત જરૂરી તકનીકી કામ માટે જોઈશું અને કોઈને આપીશું નહીં."]},
-{h:"તમારા હાથમાં શું છે",p:["જ્યાં સુધી તમારું કામ કે સપોર્ટ ચાલુ હોય, ત્યાં સુધી અમે તમારી માહિતી રાખીએ છીએ. તમે જ્યારે ઇચ્છો ત્યારે અમને કહી શકો છો કે તમારી માહિતી બતાવો, સુધારો કે હટાવો. અમે બને તેટલું જલદી કરી દઈશું, અને અમારા ફોનની WhatsApp ચેટમાંથી પણ હટાવી દઈશું."]},
-{h:"બાળકો",p:["અમારી સર્વિસ 18 વર્ષથી નાનાં બાળકો માટે નથી, અને અમે જાણીજોઈને તેમની પાસેથી કોઈ માહિતી લેતા નથી."]},
-{h:"જો આ પેજ બદલાય",p:["જરૂર પડે તો અમે તેને બદલી શકીએ છીએ. ફેરફાર થશે ત્યારે ઉપરની તારીખ પણ બદલાશે."]},
-{h:"અમારી સાથે વાત કરો",p:["પ્રાઇવસી વિશે કંઈ પણ પૂછવું હોય તો નિઃસંકોચ અમારો સંપર્ક કરો."],contact:1}
+{h:"અમે કોણ છીએ",p:["અમે Aam Web છીએ, વેબસાઇટ અને PWA ઍપ નિર્માણ એજન્સી, જે કેસૂરી, રાજસ્થાન (પિન 343027) માં સ્થિત છે. અમારી વેબસાઇટ aamweb.in છે."]},
+{h:"અમે તમારી પાસેથી કઈ માહિતી લઈએ છીએ",p:["જ્યારે તમે અમારો સંપર્ક કરો કે “મારી વેબસાઇટ બનાવો” ફૉર્મ ભરો, ત્યારે અમે ફક્ત આ માહિતી માગીએ છીએ:"],ul:["તમારું નામ અને ફોન નંબર","તમારી વેબસાઇટની જરૂરિયાતો, જેમ કે નામ, ફીચર્સ, ડોમેન, રંગ, અથવા કોઈ પસંદની વેબસાઇટ અને સોશિયલ મીડિયા લિંક","તમારું બજેટ, સમય-મર્યાદા અને કોઈ વિશેષ જરૂરિયાત","તમારો લોગો કે ફોટો, જો તમે મોકલવા માગો તો"],p2:["આ બધી માહિતી તમે જાતે આપો છો. અમે તમારા ફોન કે બ્રાઉઝરમાંથી ચૂપચાપ કોઈ માહિતી લેતા નથી."]},
+{h:"તમારી માહિતી અમારા સુધી કેવી રીતે પહોંચે છે",p:["ફૉર્મ ભરતાં જ તમારા ફોનમાં WhatsApp ખુલે છે, જેમાં તમારી માહિતીનો સંદેશ પહેલેથી લખેલો હોય છે. તેને મોકલવો કે નહીં, એ નિર્ણય સંપૂર્ણપણે તમારો હોય છે. અમારી વેબસાઇટ તમારી માહિતી પોતાના કોઈ સર્વર કે ડેટાબેઝમાં સાચવતી નથી."]},
+{h:"અમે તમારી માહિતીનો ઉપયોગ કેવી રીતે કરીએ છીએ",ul:["તમારો સંપર્ક કરવા અને તમારા પ્રશ્નોના જવાબ આપવા માટે","તમને કિંમત અને સમય-મર્યાદા જણાવવા માટે","તમારી વેબસાઇટ કે ઍપ બનાવવા અને ત્યારબાદ સહાય કરવા માટે"],p2:["અમે તમારી માહિતી કોઈને વેચતા નથી અને જાહેરાત માટે પણ તેનો ઉપયોગ કરતા નથી. તેનો ઉપયોગ ફક્ત ઉપર જણાવેલાં કાર્યો માટે જ થાય છે."]},
+{h:"કુકીઝ અને ટ્રેકિંગ",p:["અમારી વેબસાઇટ તમારી પ્રવૃત્તિને ટ્રૅક કરતી નથી. તેમાં કોઈ કુકી, ઍનાલિટિક્સ કે જાહેરાત ટ્રેકર નથી. ફક્ત તમે પસંદ કરેલી ભાષા તમારા બ્રાઉઝરમાં સેવ રહે છે, જેથી આવતી વખતે એ જ ભાષા ખુલે. આ માહિતી ફક્ત તમારા ફોનમાં રહે છે."]},
+{h:"બહારની સેવાઓ",p:["અમારી વેબસાઇટ કેટલીક બહારની સેવાઓનો ઉપયોગ કરે છે:"],ul:["WhatsApp: સંદેશ મોકલવા માટે. તેના પોતાના નિયમો WhatsApp ની પ્રાઇવસી પૉલિસીમાં આપેલા છે.","Google Fonts: વેબસાઇટ પર સુંદર અક્ષરો બતાવવા માટે.","વેબસાઇટ હોસ્ટિંગ: તકનીકી કારણોસર સામાન્ય રેકોર્ડ, જેમ કે IP ઍડ્રેસ, સેવ કરી શકે છે."]},
+{h:"અમે બનાવેલા પ્લેટફૉર્મ પર વપરાશકર્તાઓનો ડેટા",p:["જ્યારે અમે કોઈ ગ્રાહક માટે વેબસાઇટ કે ઍપ બનાવીએ છીએ, ત્યારે તેના વપરાશકર્તાઓનો ડેટા એ ગ્રાહકના પ્લેટફૉર્મનો હોય છે. પોતાની પ્રાઇવસી પૉલિસી રાખવી અને વપરાશકર્તાઓના ડેટાની સુરક્ષા કરવી એ ગ્રાહકની જવાબદારી છે.","મેન્ટેનન્સ દરમિયાન જો અમને આવો ડેટા દેખાય, તો અમે તેનો ઉપયોગ ફક્ત જરૂરી તકનીકી કાર્ય માટે કરીએ છીએ અને કોઈની સાથે શેર કરતા નથી."]},
+{h:"તમારા અધિકારો",p:["જ્યાં સુધી તમારો પ્રોજેક્ટ કે સપોર્ટ ચાલુ હોય, ત્યાં સુધી અમે તમારી માહિતી અમારી પાસે રાખીએ છીએ. તમે કોઈ પણ સમયે અમને તમારી માહિતી જોવા, સુધારવા કે હટાવવા માટે વિનંતી કરી શકો છો. અમે તે બને તેટલું જલદી પૂર્ણ કરીએ છીએ અને અમારા ફોનની WhatsApp ચેટમાંથી પણ તે માહિતી હટાવી દઈએ છીએ."]},
+{h:"બાળકોની ગોપનીયતા",p:["અમારી સેવાઓ 18 વર્ષથી ઓછી ઉંમરનાં બાળકો માટે નથી."]},
+{h:"પ્રાઇવસી પૉલિસીમાં ફેરફાર",p:["અમે સમયાંતરે પ્રાઇવસી પૉલિસી પેજને અપડેટ કરી શકીએ છીએ."]},
+{h:"અમારો સંપર્ક કરો",p:["પ્રાઇવસી સંબંધિત કોઈ પણ પ્રશ્ન માટે તમે અમારો નિઃસંકોચ સંપર્ક કરી શકો છો."],contact:1}
 ]},
 en:{
-title:"Privacy Policy",back:"← Home",upd:"Last updated: 11 December 2026",
-intro:"Hello! Your information is yours, and we take good care of it. Here is a plain-language explanation of what we ask for, what we do with it, and what you can do about it.",
+title:"Privacy Policy",back:"← Home",upd:"Last updated: 19 December 2026",
+intro:"Hello! Your information is kept completely secure and confidential with us. On this page we explain in simple words what information we collect from you, how we use it, and what your rights are.",
 ft:"© 2026 Aam Web · Kesoori, Rajasthan",
 s:[
-{h:"Who we are",p:["We are Aam Web, an agency in Kesoori, Rajasthan (PIN 343027) that builds websites and PWA apps. Our website is aamweb.in."]},
-{h:"What we ask you for",p:["When you talk to us or fill in the “Build my website” form, we only want to know:"],ul:["Your name and phone number","What kind of website you want: name, features, domain, colours, or any websites and social media links you like","Your budget, when you need it, and anything special","Your logo or photos, if you want to send them"],p2:["You tell us all of this yourself. We never quietly take anything from your phone or browser."]},
-{h:"How your details reach us",p:["When you submit the form, WhatsApp opens on your phone with your message already written. Whether to send it is your choice. Our website does not save your details on any server or database of its own."]},
-{h:"What we do with it",ul:["Talk to you and answer your questions","Tell you the price and the timeline","Build your website or app, and help you afterwards"],p2:["That’s all. We never sell your details, and we never use them for ads."]},
-{h:"Cookies and tracking",p:["Our website doesn’t follow you around. It has no cookies, analytics or ad trackers. It only remembers the language you picked in your browser, so the same language opens next time. That stays on your phone."]},
-{h:"Outside services",p:["Our site uses a few outside services:"],ul:["WhatsApp: to send messages. Its own rules are in WhatsApp’s privacy policy.","Google Fonts: to show the nice lettering on our website.","Website hosting: may keep ordinary technical records, such as IP addresses."]},
-{h:"User data on platforms we build",p:["When we build a website or app for a client, the data of its users belongs to that client’s platform. The client is responsible for having a privacy policy and looking after their users’ data.","If we happen to see such data during maintenance, we will look at it only for the technical work that needs it, and we won’t share it with anyone."]},
-{h:"What you can do",p:["We keep your details while your work or support is going on. Whenever you like, you can ask us to show, correct or delete them. We will do it as soon as we can, and delete them from the WhatsApp chat on our phone too."]},
-{h:"Children",p:["Our service is not for children under 18, and we don’t knowingly collect any details from them."]},
-{h:"If this page changes",p:["We may change it when needed. When we do, the date at the top will change too."]},
-{h:"Talk to us",p:["If you want to ask anything about privacy, please feel free to contact us."],contact:1}
+{h:"Who we are",p:["We are Aam Web, a website and PWA app development agency based in Kesoori, Rajasthan (PIN 343027). Our website is aamweb.in."]},
+{h:"What information we collect from you",p:["When you contact us or fill in the “Build my website” form, we ask only for the following information:"],ul:["Your name and phone number","Your website requirements, such as name, features, domain, colours, or any websites and social media links you like","Your budget, timeline and any special requirements","Your logo or photos, if you wish to send them"],p2:["You provide all of this information yourself. We never quietly collect any information from your phone or browser."]},
+{h:"How your information reaches us",p:["When you submit the form, WhatsApp opens on your phone with a message containing your information already written. Whether to send it is entirely your decision. Our website does not save your information on any server or database of its own."]},
+{h:"How we use your information",ul:["To contact you and answer your questions","To tell you the price and the timeline","To build your website or app and support you afterwards"],p2:["We do not sell your information to anyone, nor do we use it for advertising. It is used only for the purposes listed above."]},
+{h:"Cookies and tracking",p:["Our website does not track your activity. It has no cookies, analytics or advertising trackers. Only the language you choose is saved in your browser, so that the same language opens next time. This information stays only on your phone."]},
+{h:"Outside services",p:["Our website uses a few outside services:"],ul:["WhatsApp: to send messages. Its own rules are given in WhatsApp’s privacy policy.","Google Fonts: to display attractive lettering on the website.","Website hosting: may save ordinary technical records, such as IP addresses, for technical reasons."]},
+{h:"User data on platforms we build",p:["When we build a website or app for a client, the data of its users belongs to that client’s platform. Having its own privacy policy and protecting its users’ data is the client’s responsibility.","If we see such data during maintenance, we use it only for the necessary technical work and do not share it with anyone."]},
+{h:"Your rights",p:["While your project or support is ongoing, we keep your information with us. You may request at any time to view, correct or delete your information. We complete such requests as soon as possible and also delete the information from the WhatsApp chat on our phone."]},
+{h:"Children’s privacy",p:["Our services are not intended for children under 18 years of age."]},
+{h:"Changes to the privacy policy",p:["We may update the privacy policy page from time to time."]},
+{h:"Contact us",p:["You are welcome to contact us with any question related to privacy."],contact:1}
 ]}
 };
 function esc(t){return t.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
